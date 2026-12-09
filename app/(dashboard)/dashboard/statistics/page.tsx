@@ -1,6 +1,8 @@
 import IncomeGraph from "../graph/incomegraph";
 import { getWeeklyIncomeAction } from "../orders/actions";
 
+export const dynamic = "force-dynamic";
+
 export default async function StatisticsPage() {
     const weeklyIncome = await getWeeklyIncomeAction();
 

@@ -10,7 +10,7 @@ import WishlistDrawer from "@/components/wishlist/wishlist-drawer";
 import { SearchProvider } from "@/components/search/search-context";
 import SearchOverlay from "@/components/search/search-overlay";
 import { ToastProvider } from "@/components/ui/toast";
-import { Clarity } from "next/clarity";
+import Clarity from "@/components/clarity";
 import "./globals.css";
 
 const primary = Manrope({

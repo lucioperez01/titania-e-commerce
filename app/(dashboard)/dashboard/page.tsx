@@ -20,6 +20,8 @@ import { StatCard } from "@/components/dashboard/stat-card"
 import IncomeGraph from "./graph/incomegraph"
 import { PerformanceTabs } from "./performance-tabs"
 
+export const dynamic = "force-dynamic"
+
 export default async function DashboardPage() {
     const [metrics, recentOrders, weeklyIncome] = await Promise.all([
         getDashboardMetricsAction(),

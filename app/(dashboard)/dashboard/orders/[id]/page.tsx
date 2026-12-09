@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ShipOrderButton, CancelOrderButton } from "../order-actions";
 
+export const dynamic = "force-dynamic";
+
 interface OrderDetailPageProps {
   params: Promise<{ id: string }>;
 }

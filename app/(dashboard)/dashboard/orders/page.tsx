@@ -5,6 +5,8 @@ import { EmptyState } from "@/components/dashboard/empty-state"
 import { OrdersTable } from "./orders-table"
 import { OrdersFilters } from "./orders-filters"
 
+export const dynamic = "force-dynamic"
+
 interface OrdersPageProps {
     searchParams: Promise<{
         status?: string

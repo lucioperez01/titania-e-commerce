@@ -3,6 +3,8 @@ import Navbar from "@/components/layout/navbar"
 import PromoBanner from "@/components/storefront/promo-banner"
 import { getActivePromotions } from "@/lib/promotions/get-active-promotions"
 
+export const dynamic = "force-dynamic"
+
 export default async function StoreLayout({
     children,
 }: Readonly<{
