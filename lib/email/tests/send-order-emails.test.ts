@@ -26,7 +26,7 @@ describe("sendOrderEmail", () => {
         customerEmail: "test@example.com",
         items: [{ name: "Product", quantity: 1, price: 100 }],
         total: 100,
-        paymentLink: "https://mercadopago.com/pay/123",
+        paymentLink: "https://wa.me/5491123456789?text=Pedido%20%231",
       });
 
       expect(mockResendSend).toHaveBeenCalledTimes(1);
@@ -34,7 +34,7 @@ describe("sendOrderEmail", () => {
         expect.objectContaining({
           to: "test@example.com",
           subject: expect.stringContaining("Confirmación"),
-          html: expect.stringContaining("Completar pago"),
+          html: expect.stringContaining("Completar pedido por WhatsApp"),
         })
       );
     });

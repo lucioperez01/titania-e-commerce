@@ -14,7 +14,7 @@ describe("Email Templates", () => {
           { name: "Producto B", quantity: 1, price: 500 },
         ],
         total: 2500,
-        paymentLink: "https://mercadopago.com/pay/123",
+        paymentLink: "https://wa.me/5491123456789?text=Hola%2C%20quiero%20confirmar%20mi%20pedido",
       });
 
       expect(html).toContain("<!DOCTYPE html>");
@@ -23,8 +23,8 @@ describe("Email Templates", () => {
       expect(html).toContain("Producto A");
       expect(html).toContain("Producto B");
       expect(html).toContain("$2.500");
-      expect(html).toContain("https://mercadopago.com/pay/123");
-      expect(html).toContain("Completar pago");
+      expect(html).toContain("https://wa.me/5491123456789?text=Hola%2C%20quiero%20confirmar%20mi%20pedido");
+      expect(html).toContain("Completar pedido por WhatsApp");
     });
 
     it("includes inline CSS for email compatibility", () => {

@@ -55,13 +55,13 @@ export function renderOrderConfirmationEmail(data: OrderConfirmationData): strin
                 Gracias por tu pedido. Recibimos tu orden y está esperando el pago para ser procesada.
               </p>
               <p style="margin: 0 0 24px 0; color: #555; font-size: 16px; line-height: 1.5;">
-                Para completar tu compra, hacé clic en el botón de abajo y finalizá el pago de forma segura con MercadoPago.
+                Para completar tu compra, hacé clic en el botón de abajo y finalizá el pago de forma segura por WhatsApp.
               </p>
               <table width="100%" cellpadding="0" cellspacing="0" style="margin: 24px 0;">
                 <tr>
                   <td align="center">
                     <a href="${paymentLink}" style="display: inline-block; background: linear-gradient(135deg, #ec4899 0%, #a855f7 100%); color: #ffffff; text-decoration: none; padding: 14px 32px; border-radius: 8px; font-size: 16px; font-weight: 600;">
-                      Completar pago
+                      Completar pedido por WhatsApp
                     </a>
                   </td>
                 </tr>
