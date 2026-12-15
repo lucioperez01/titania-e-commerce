@@ -66,7 +66,6 @@ export default async function ProductPage({
 
                         <div className="flex flex-col font-secondary font-extralight gap-2">
                             <li className=" ml-5">Envío gratis en compras superiores a $100.000</li>
-                            <li className="ml-5">Devolución gratis</li>
                         </div>
 
                         <div className="border-t pt-2">
@@ -92,18 +91,6 @@ export default async function ProductPage({
                             <BuyNowButton productId={product.id} stock={product.stock} />
 
                             <AddToCartButton productId={product.id} stock={product.stock} />
-                        </div>
-
-                        <div className="flex flex-col gap-2 mt-5">
-                            <div className="w-full h-20 flex gap-3 items-center bg-linear-to-br from-purple-600/60 to-purple-800/40 p-3 rounded-md border">
-                                <LucideTruck size={50} />
-                                <p>Conseguí un descuento de 20% armando tu carrito Titania con un monto mayor a AR$ 50.000</p>
-                            </div>
-
-                            <div className="flex gap-3 items-center bg-linear-to-br from-purple-600/60 to-purple-800/40 p-3 rounded-md border">
-                                <LucideCheck size={50} className="text-purple-200" />
-                                Compra Protegida. Recibí el producto que esperabas o te devolvemos tu dinero.
-                            </div>
                         </div>
                     </div>
                 </div>

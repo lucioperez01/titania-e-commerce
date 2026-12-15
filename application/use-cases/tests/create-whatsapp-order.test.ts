@@ -13,6 +13,7 @@ const mockOrderCreate = jest.fn();
 const mockProductUpdate = jest.fn();
 const mockProductVariantUpdate = jest.fn();
 const mockUserUpdate = jest.fn();
+const mockMailingConsentCreate = jest.fn();
 
 jest.mock("@/infrastructure/db/prismaClient", () => ({
   prisma: {
@@ -36,6 +37,9 @@ jest.mock("@/infrastructure/db/prismaClient", () => ({
         },
         user: {
           update: mockUserUpdate,
+        },
+        mailingConsent: {
+          create: mockMailingConsentCreate,
         },
       })
     ),

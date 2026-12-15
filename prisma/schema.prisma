@@ -200,6 +200,7 @@ model Order {
   createdAt         DateTime    @default(now())
   updatedAt         DateTime    @updatedAt
   transitions   OrderStatusTransition[]
+  mailingConsents MailingConsent[]
   @@index([userId])
   @@index([status])
   @@index([email])
@@ -428,4 +429,16 @@ model OrderStatusTransition {
   createdAt      DateTime    @default(now())
 
   @@index([orderId])
+}
+
+model MailingConsent {
+  id        Int      @id @default(autoincrement())
+  email     String
+  consent   Boolean
+  source    String   // "checkout_guest", "checkout_user", "newsletter"
+  orderId   Int?     // null si viene de newsletter
+  order     Order?   @relation(fields: [orderId], references: [id])
+  createdAt DateTime @default(now())
+
+  @@index([email])
 }

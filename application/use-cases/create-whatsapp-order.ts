@@ -236,6 +236,28 @@ export async function createWhatsAppOrder(
         where: { id: input.userId },
         data: { mailing: input.mailing },
       });
+
+      // Also save to MailingConsent for remarketing
+      await tx.mailingConsent.create({
+        data: {
+          email: input.email,
+          consent: input.mailing,
+          source: "checkout_user",
+          orderId: order.id,
+        },
+      });
+    }
+
+    // ── 9. Save guest mailing consent to MailingConsent table ───────────────
+    if (input.userId === null && input.mailing) {
+      await tx.mailingConsent.create({
+        data: {
+          email: input.email,
+          consent: true,
+          source: "checkout_guest",
+          orderId: order.id,
+        },
+      });
     }
 
     return { order, resolvedItems, subtotal, shippingCost, discountAmount, total, address };
