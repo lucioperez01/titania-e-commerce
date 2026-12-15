@@ -1,15 +1,9 @@
 import { prisma } from "@/infrastructure/db/prismaClient";
-import { PrismaOrderRepository } from "@/infrastructure/repositories/PrismaOrderRepository";
 import { notFound } from "next/navigation";
-import { RetryButton } from "./retry-button";
 
 interface FailurePageProps {
   searchParams: Promise<{ order_id?: string }>;
 }
-
-const MAX_RETRIES = 3;
-const RETRY_WINDOW_MS = 10 * 60 * 1000; // 10 minutes
-const orderRepository = new PrismaOrderRepository();
 
 export default async function OrderFailurePage({ searchParams }: FailurePageProps) {
   const { order_id } = await searchParams;
@@ -39,15 +33,6 @@ export default async function OrderFailurePage({ searchParams }: FailurePageProp
     notFound();
   }
 
-  // Calculate retry count (orders created within the retry window for the same user)
-  const retryCount = await orderRepository.countRecentCancelledOrders(
-    order.userId ?? 0,
-    RETRY_WINDOW_MS
-  );
-
-  const canRetry = retryCount < MAX_RETRIES && order.status === "RESERVED";
-  const retriesRemaining = Math.max(0, MAX_RETRIES - retryCount);
-
   return (
     <div className="max-w-3xl mx-auto px-4 py-8">
       <div className="text-center mb-8">
@@ -68,7 +53,7 @@ export default async function OrderFailurePage({ searchParams }: FailurePageProp
         </div>
         <h1 className="text-2xl font-bold text-red-600">Pago no procesado</h1>
         <p className="text-gray-600 mt-2">
-          No pudimos procesar tu pago. No te preocupes, tu pedido sigue reservado.
+          No pudimos procesar tu pago. Por favor, contacta a soporte para asistencia con tu pedido #{order.id}.
         </p>
       </div>
 
@@ -102,26 +87,6 @@ export default async function OrderFailurePage({ searchParams }: FailurePageProp
             <span>${Number(order.total).toLocaleString("es-AR")}</span>
           </div>
         </div>
-      </div>
-
-      <div className="text-center">
-        {canRetry ? (
-          <div>
-            <p className="text-gray-600 mb-4">
-              Te quedan {retriesRemaining} {retriesRemaining === 1 ? "intento" : "intentos"} disponibles
-            </p>
-            <RetryButton orderId={order.id} />
-          </div>
-        ) : (
-          <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
-            <p className="text-yellow-800 font-medium">
-              Alcanzaste el máximo de intentos
-            </p>
-            <p className="text-yellow-700 mt-1 text-sm">
-              Por favor, contacta a soporte para asistencia con tu pedido #{order.id}.
-            </p>
-          </div>
-        )}
       </div>
 
       <div className="mt-6 text-center">

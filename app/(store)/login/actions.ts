@@ -35,13 +35,3 @@ export async function loginAction(prevState: unknown, formData: FormData) {
     return { error: "Error al iniciar sesión" };
   }
 }
-
-export async function googleSignIn(formData: FormData) {
-  const callbackUrl = (formData.get("callbackUrl") as string) || "";
-
-  // Google OAuth requires a browser redirect; signIn() with default redirect: true
-  // will issue the redirect to Google, then back to callbackUrl after consent.
-  await signIn("google", {
-    callbackUrl: callbackUrl || undefined,
-  });
-}

@@ -1,9 +1,8 @@
 /**
  * E2E-style tests for the login flow.
  *
- * Tests the login server actions (loginAction, googleSignIn) end-to-end:
+ * Tests the login server action (loginAction) end-to-end:
  * - Credentials login with callbackUrl → correct redirect
- * - Google OAuth login with callbackUrl
  * - Role-based redirect fallback (ADMIN → /dashboard, USER → /)
  * - Error handling for invalid credentials
  *
@@ -19,7 +18,7 @@ jest.mock("@/lib/auth", () => ({
   auth: jest.fn(),
 }));
 
-import { loginAction, googleSignIn } from "@/app/(store)/login/actions";
+import { loginAction } from "@/app/(store)/login/actions";
 
 describe("Login flow (E2E actions)", () => {
   let mockSignIn: jest.Mock;
@@ -183,65 +182,6 @@ describe("Login flow (E2E actions)", () => {
 
       // callbackUrl is preferred even though USER would normally go to /
       expect(result.callbackUrl).toBe("/dashboard/products");
-    });
-  });
-
-  // ===================== Google OAuth Login =====================
-
-  describe("googleSignIn (OAuth)", () => {
-    it("calls signIn('google') with callbackUrl when provided", async () => {
-      mockSignIn.mockResolvedValue(undefined);
-
-      const formData = buildFormData({
-        callbackUrl: "/dashboard",
-      });
-
-      await googleSignIn(formData);
-
-      expect(mockSignIn).toHaveBeenCalledWith("google", {
-        callbackUrl: "/dashboard",
-      });
-    });
-
-    it("passes undefined callbackUrl when field is empty", async () => {
-      mockSignIn.mockResolvedValue(undefined);
-
-      const formData = buildFormData({
-        callbackUrl: "",
-      });
-
-      await googleSignIn(formData);
-
-      expect(mockSignIn).toHaveBeenCalledWith("google", {
-        callbackUrl: undefined,
-      });
-    });
-
-    it("passes undefined callbackUrl when field is missing from formData", async () => {
-      mockSignIn.mockResolvedValue(undefined);
-
-      const formData = new FormData();
-      // No callbackUrl field at all
-
-      await googleSignIn(formData);
-
-      expect(mockSignIn).toHaveBeenCalledWith("google", {
-        callbackUrl: undefined,
-      });
-    });
-
-    it("propagates callbackUrl for nested dashboard routes", async () => {
-      mockSignIn.mockResolvedValue(undefined);
-
-      const formData = buildFormData({
-        callbackUrl: "/dashboard/create-product",
-      });
-
-      await googleSignIn(formData);
-
-      expect(mockSignIn).toHaveBeenCalledWith("google", {
-        callbackUrl: "/dashboard/create-product",
-      });
     });
   });
 });

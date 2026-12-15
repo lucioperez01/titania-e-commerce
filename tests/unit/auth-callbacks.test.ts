@@ -7,7 +7,7 @@
  * Covers:
  * - JWT callback: userId, role, email propagation; update trigger
  * - Session callback: token → session.user field mapping
- * - SignIn callback: ADMIN_EMAIL auto-promotion, Google OAuth user creation/linking
+ * - SignIn callback: ADMIN_EMAIL auto-promotion
  */
 
 // --- Mocks (hoisted by Jest before imports) ---
@@ -308,138 +308,6 @@ describe("Auth.js callbacks (lib/auth.ts)", () => {
 
         expect(result).toBe(true);
         expect(mockPrisma.user.findUnique).not.toHaveBeenCalled();
-      });
-    });
-
-    describe("Google OAuth — link or create user", () => {
-      it("returns true without creating user when existing user found (linking)", async () => {
-        // non-admin email → admin check skipped (no findUnique)
-        // google provider → findUnique returns existing user
-        mockPrisma.user.findUnique.mockResolvedValue({
-          id: 1,
-          email: "existing@gmail.com",
-          role: "USER",
-        });
-
-        const result = await signInCallback({
-          user: { email: "existing@gmail.com", name: "Existing User" },
-          account: { provider: "google" },
-        });
-
-        expect(result).toBe(true);
-        expect(mockPrisma.user.create).not.toHaveBeenCalled();
-      });
-
-      it("creates new USER when no existing user found for Google OAuth", async () => {
-        mockPrisma.user.findUnique.mockResolvedValue(null);
-        mockPrisma.user.create.mockResolvedValue({
-          id: 10,
-          email: "new@gmail.com",
-          role: "USER",
-        });
-
-        const result = await signInCallback({
-          user: { email: "new@gmail.com", name: "John Doe" },
-          account: { provider: "google" },
-        });
-
-        expect(result).toBe(true);
-        expect(mockPrisma.user.create).toHaveBeenCalledWith({
-          data: {
-            email: "new@gmail.com",
-            firstName: "John",
-            lastName: "Doe",
-            role: "USER",
-            passwordHash: null,
-          },
-        });
-      });
-
-      it("creates new ADMIN when Google user matches ADMIN_EMAIL", async () => {
-        // admin email → admin check calls findUnique (returns null, no update)
-        // google check calls findUnique again (returns null) → create with ADMIN
-        mockPrisma.user.findUnique.mockResolvedValue(null);
-        mockPrisma.user.create.mockResolvedValue({
-          id: 11,
-          email: "admin@titania.com",
-          role: "ADMIN",
-        });
-
-        const result = await signInCallback({
-          user: { email: "admin@titania.com", name: "Admin User" },
-          account: { provider: "google" },
-        });
-
-        expect(result).toBe(true);
-        expect(mockPrisma.user.create).toHaveBeenCalledWith({
-          data: expect.objectContaining({
-            email: "admin@titania.com",
-            role: "ADMIN",
-          }),
-        });
-      });
-
-      it("handles single-word name (no last name) correctly", async () => {
-        mockPrisma.user.findUnique.mockResolvedValue(null);
-        mockPrisma.user.create.mockResolvedValue({
-          id: 12,
-          email: "single@gmail.com",
-          role: "USER",
-        });
-
-        await signInCallback({
-          user: { email: "single@gmail.com", name: "Mononym" },
-          account: { provider: "google" },
-        });
-
-        expect(mockPrisma.user.create).toHaveBeenCalledWith({
-          data: expect.objectContaining({
-            firstName: "Mononym",
-            lastName: null,
-          }),
-        });
-      });
-
-      it("handles multi-word last name correctly", async () => {
-        mockPrisma.user.findUnique.mockResolvedValue(null);
-        mockPrisma.user.create.mockResolvedValue({
-          id: 13,
-          email: "compound@gmail.com",
-          role: "USER",
-        });
-
-        await signInCallback({
-          user: { email: "compound@gmail.com", name: "Maria del Carmen Lopez" },
-          account: { provider: "google" },
-        });
-
-        expect(mockPrisma.user.create).toHaveBeenCalledWith({
-          data: expect.objectContaining({
-            firstName: "Maria",
-            lastName: "del Carmen Lopez",
-          }),
-        });
-      });
-
-      it("handles missing name (null) gracefully", async () => {
-        mockPrisma.user.findUnique.mockResolvedValue(null);
-        mockPrisma.user.create.mockResolvedValue({
-          id: 14,
-          email: "noname@gmail.com",
-          role: "USER",
-        });
-
-        await signInCallback({
-          user: { email: "noname@gmail.com", name: null },
-          account: { provider: "google" },
-        });
-
-        expect(mockPrisma.user.create).toHaveBeenCalledWith({
-          data: expect.objectContaining({
-            firstName: null,
-            lastName: null,
-          }),
-        });
       });
     });
   });

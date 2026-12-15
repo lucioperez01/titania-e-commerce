@@ -1,5 +1,4 @@
 import type { NextAuthConfig } from "next-auth";
-import Google from "next-auth/providers/google";
 
 /**
  * Edge-safe NextAuth configuration.
@@ -9,12 +8,7 @@ import Google from "next-auth/providers/google";
  * by lib/auth.ts (full server config) via object spread.
  */
 export const authConfig: NextAuthConfig = {
-  providers: [
-    Google({
-      clientId: process.env.GOOGLE_CLIENT_ID!,
-      clientSecret: process.env.GOOGLE_CLIENT_SECRET!,
-    }),
-  ],
+  providers: [],
   pages: {
     signIn: "/login",
   },

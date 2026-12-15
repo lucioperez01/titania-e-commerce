@@ -66,7 +66,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
       }
       return session;
     },
-    async signIn({ user, account }) {
+    async signIn({ user }) {
       if (!user.email) return true;
 
       const adminEmails = process.env.ADMIN_EMAIL?.split(",") ?? [];
@@ -82,34 +82,6 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
             data: { role: "ADMIN" },
           });
         }
-      }
-
-      // Link existing OAuth identity to existing password account
-      if (account?.provider === "google") {
-        const existingUser = await prisma.user.findUnique({
-          where: { email: user.email },
-        });
-
-        if (existingUser) {
-          return true;
-        }
-
-        const role = adminEmails.includes(user.email) ? "ADMIN" : "USER";
-
-        // Extract firstName and lastName from Google's full name
-        const nameParts = user.name?.split(" ") ?? [];
-        const firstName = nameParts[0] ?? null;
-        const lastName = nameParts.slice(1).join(" ") || null;
-
-        await prisma.user.create({
-          data: {
-            email: user.email,
-            firstName,
-            lastName,
-            role,
-            passwordHash: null as string | null,
-          },
-        });
       }
 
       return true;

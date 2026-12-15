@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useTransition, useMemo, useCallback } from "react";
-import { saveConsent, checkoutWithMercadoPago, getOrderSummary, getUserAddresses, type SavedAddress } from "./actions";
+import { saveConsent, createOrderAction, getOrderSummary, getUserAddresses, type SavedAddress } from "./actions";
 import { useCart } from "@/components/cart/cart-provider";
 import { useSession } from "next-auth/react";
 import Link from "next/link";
@@ -99,9 +99,7 @@ export default function CheckoutForm() {
         return;
       }
 
-      console.log('[Checkout] Consent saved, calling checkoutWithMercadoPago...');
-
-      const checkoutResult = await checkoutWithMercadoPago({
+      const checkoutResult = await createOrderAction({
         fullName,
         email: session.user.email ?? "",
         phone,
@@ -109,17 +107,11 @@ export default function CheckoutForm() {
         addressCity,
         addressProvince,
         addressPostalCode,
-        saveAddress: useNewAddress && saveAddress,
-        couponCode,
-        promotionId,
-        discountAmount,
       });
 
-      console.log('[Checkout] checkoutWithMercadoPago result:', checkoutResult);
-
-      if (checkoutResult.success && checkoutResult.redirectUrl) {
+      if (checkoutResult.success && checkoutResult.orderId) {
         dispatch({ type: "CLEAR" });
-        window.location.href = checkoutResult.redirectUrl;
+        window.location.href = `/order/success?order_id=${checkoutResult.orderId}`;
       } else {
         setMessage({ type: "error", text: checkoutResult.error ?? "Error al procesar el pedido." });
       }
