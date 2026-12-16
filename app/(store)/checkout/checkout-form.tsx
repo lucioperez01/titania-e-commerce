@@ -267,7 +267,7 @@ export default function CheckoutForm() {
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="mt-6 space-y-5">
+        <form onSubmit={handleSubmit} className="mt-6 space-y-4">
           {/* Email */}
           <div>
             <label htmlFor="email" className="block text-sm font-medium text-white/80">Email</label>
@@ -279,35 +279,36 @@ export default function CheckoutForm() {
               onChange={e => setEmail(e.target.value)}
               disabled={isPending}
               placeholder="tu@email.com"
-              className="mt-1 w-full rounded-md border border-slate-200/10 bg-slate-800/50 px-3 py-2 text-sm text-white placeholder:text-white/30 focus:border-purple-500 focus:outline-none focus:ring-1 focus:ring-purple-500"
+              className="mt-1 w-full rounded-md border border-slate-200/10 bg-slate-800/50 px-3 py-1.5 text-sm text-white placeholder:text-white/30 focus:border-purple-500 focus:outline-none focus:ring-1 focus:ring-purple-500"
             />
           </div>
 
-          {/* Datos del destinatario (siempre visibles) */}
-          <div>
-            <label htmlFor="fullName" className="block text-sm font-medium text-white/80">Nombre completo</label>
-            <input
-              id="fullName"
-              type="text"
-              required
-              value={fullName}
-              onChange={e => setFullName(e.target.value)}
-              disabled={isPending}
-              className="mt-1 w-full rounded-md border border-slate-200/10 bg-slate-800/50 px-3 py-2 text-sm text-white placeholder:text-white/30 focus:border-purple-500 focus:outline-none focus:ring-1 focus:ring-purple-500"
-            />
-          </div>
-
-          <div>
-            <label htmlFor="phone" className="block text-sm font-medium text-white/80">Teléfono</label>
-            <input
-              id="phone"
-              type="tel"
-              required
-              value={phone}
-              onChange={e => setPhone(e.target.value)}
-              disabled={isPending}
-              className="mt-1 w-full rounded-md border border-slate-200/10 bg-slate-800/50 px-3 py-2 text-sm text-white placeholder:text-white/30 focus:border-purple-500 focus:outline-none focus:ring-1 focus:ring-purple-500"
-            />
+          {/* Nombre + Teléfono */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div>
+              <label htmlFor="fullName" className="block text-sm font-medium text-white/80">Nombre completo</label>
+              <input
+                id="fullName"
+                type="text"
+                required
+                value={fullName}
+                onChange={e => setFullName(e.target.value)}
+                disabled={isPending}
+                className="mt-1 w-full rounded-md border border-slate-200/10 bg-slate-800/50 px-3 py-1.5 text-sm text-white placeholder:text-white/30 focus:border-purple-500 focus:outline-none focus:ring-1 focus:ring-purple-500"
+              />
+            </div>
+            <div>
+              <label htmlFor="phone" className="block text-sm font-medium text-white/80">Teléfono</label>
+              <input
+                id="phone"
+                type="tel"
+                required
+                value={phone}
+                onChange={e => setPhone(e.target.value)}
+                disabled={isPending}
+                className="mt-1 w-full rounded-md border border-slate-200/10 bg-slate-800/50 px-3 py-1.5 text-sm text-white placeholder:text-white/30 focus:border-purple-500 focus:outline-none focus:ring-1 focus:ring-purple-500"
+              />
+            </div>
           </div>
 
           {/* Dirección de envío (solo si no hay direcciones guardadas o se seleccionó nueva) */}
@@ -322,11 +323,11 @@ export default function CheckoutForm() {
                   value={addressLine1}
                   onChange={e => setAddressLine1(e.target.value)}
                   disabled={isPending}
-                  className="mt-1 w-full rounded-md border border-slate-200/10 bg-slate-800/50 px-3 py-2 text-sm text-white placeholder:text-white/30 focus:border-purple-500 focus:outline-none focus:ring-1 focus:ring-purple-500"
+                  className="mt-1 w-full rounded-md border border-slate-200/10 bg-slate-800/50 px-3 py-1.5 text-sm text-white placeholder:text-white/30 focus:border-purple-500 focus:outline-none focus:ring-1 focus:ring-purple-500"
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                 <div>
                   <label htmlFor="addressCity" className="block text-sm font-medium text-white/80">Ciudad</label>
                   <input
@@ -336,7 +337,7 @@ export default function CheckoutForm() {
                     value={addressCity}
                     onChange={e => setAddressCity(e.target.value)}
                     disabled={isPending}
-                    className="mt-1 w-full rounded-md border border-slate-200/10 bg-slate-800/50 px-3 py-2 text-sm text-white placeholder:text-white/30 focus:border-purple-500 focus:outline-none focus:ring-1 focus:ring-purple-500"
+                    className="mt-1 w-full rounded-md border border-slate-200/10 bg-slate-800/50 px-3 py-1.5 text-sm text-white placeholder:text-white/30 focus:border-purple-500 focus:outline-none focus:ring-1 focus:ring-purple-500"
                   />
                 </div>
                 <div>
@@ -347,19 +348,18 @@ export default function CheckoutForm() {
                     disabled={isPending}
                   />
                 </div>
-              </div>
-
-              <div>
-                <label htmlFor="addressPostalCode" className="block text-sm font-medium text-white/80">Código postal</label>
-                <input
-                  id="addressPostalCode"
-                  type="text"
-                  required
-                  value={addressPostalCode}
-                  onChange={e => setAddressPostalCode(e.target.value)}
-                  disabled={isPending}
-                  className="mt-1 w-full rounded-md border border-slate-200/10 bg-slate-800/50 px-3 py-2 text-sm text-white placeholder:text-white/30 focus:border-purple-500 focus:outline-none focus:ring-1 focus:ring-purple-500"
-                />
+                <div>
+                  <label htmlFor="addressPostalCode" className="block text-sm font-medium text-white/80">Código postal</label>
+                  <input
+                    id="addressPostalCode"
+                    type="text"
+                    required
+                    value={addressPostalCode}
+                    onChange={e => setAddressPostalCode(e.target.value)}
+                    disabled={isPending}
+                    className="mt-1 w-full rounded-md border border-slate-200/10 bg-slate-800/50 px-3 py-1.5 text-sm text-white placeholder:text-white/30 focus:border-purple-500 focus:outline-none focus:ring-1 focus:ring-purple-500"
+                  />
+                </div>
               </div>
             </>
           )}
@@ -411,15 +411,15 @@ export default function CheckoutForm() {
             />
           </div>
 
-          <div className="mt-6 rounded-lg border border-slate-200/10 bg-slate-800/30 p-4">
-            <h3 className="text-sm font-semibold text-white mb-3">Resumen del pedido</h3>
-            <div className="space-y-2 text-sm">
+          <div className="mt-4 rounded-lg border border-slate-200/10 bg-slate-800/30 p-3">
+            <h3 className="text-sm font-semibold text-white mb-2">Resumen del pedido</h3>
+            <div className="space-y-1.5 text-sm">
               <div className="flex justify-between text-white/70">
                 <span>Subtotal ({orderSummary.itemCount} {orderSummary.itemCount === 1 ? "producto" : "productos"})</span>
                 <span>${orderSummary.subtotal.toLocaleString("es-AR")}</span>
               </div>
               <div className="flex justify-between text-white/40">
-                <span>Envío {addressProvince ? `a ${addressProvince}` : " sin calcular (elija una provincia)"}</span>
+                <span>Envío {addressProvince ? `a ${addressProvince}` : " sin calcular"}</span>
                 <span>{displayShipping === 0 ? "Gratis" : `$${displayShipping.toLocaleString("es-AR")}`}</span>
               </div>
               {discountAmount > 0 && (
