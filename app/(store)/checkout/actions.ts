@@ -58,8 +58,38 @@ export async function getUserAddresses(): Promise<SavedAddress[]> {
   }
 }
 
-export async function getOrderSummary(province?: string): Promise<OrderSummary> {
+export async function getOrderSummary(
+  province?: string,
+  items?: Array<{ productId: number; variantId: number | null; quantity: number }>
+): Promise<OrderSummary> {
   try {
+    // Si se proporcionan items (guest checkout), usar esos
+    if (items && items.length > 0) {
+      const productIds = items.map(i => i.productId);
+      const products = await prisma.product.findMany({
+        where: { id: { in: productIds } },
+        include: { variants: true },
+      });
+
+      let subtotal = 0;
+      for (const item of items) {
+        const product = products.find(p => p.id === item.productId);
+        if (!product) continue;
+
+        const price = item.variantId
+          ? product.variants.find(v => v.id === item.variantId)?.price ?? product.price
+          : product.price;
+        subtotal += Number(price) * item.quantity;
+      }
+
+      const shippingCost = province ? calculateShippingCost(province, subtotal) : 0;
+      const total = subtotal + shippingCost;
+      const itemCount = items.reduce((sum, item) => sum + item.quantity, 0);
+
+      return { subtotal, shippingCost, total, itemCount };
+    }
+
+    // Si no se proporcionan items, usar el carrito de DB (usuarios autenticados)
     const { auth } = await import("@/lib/auth");
     const session = await auth();
 

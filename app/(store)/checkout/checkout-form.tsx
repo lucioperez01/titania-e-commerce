@@ -61,7 +61,7 @@ export default function CheckoutForm() {
           const defaultAddr = addresses.find((a) => a.isDefault) || addresses[0];
           handleSelectAddress(defaultAddr);
         }
-      });
+      }, () => setMessage({ type: "error", text: "No se pudieron cargar las direcciones guardadas." }));
     }
   }, [isAuthenticated, selectedAddressId, useNewAddress, handleSelectAddress]);
 
@@ -85,12 +85,25 @@ export default function CheckoutForm() {
   const displayTotal = orderSummary.subtotal + displayShipping - discountAmount;
 
   useEffect(() => {
-    if (isAuthenticated && !cartState.isHydrating) {
-      getOrderSummary(addressProvince || undefined).then(setOrderSummary);
-    }
+    if (cartState.isHydrating) return;
+    
+    // Para guests, pasar los items del localStorage
+    // Para autenticados, la función los lee de DB
+    const guestItems = !isAuthenticated && cartState.items.length > 0
+      ? cartState.items.map(item => ({
+          productId: item.productId,
+          variantId: item.variantId ?? null,
+          quantity: item.quantity,
+        }))
+      : undefined;
+
+    getOrderSummary(addressProvince || undefined, guestItems).then(
+      setOrderSummary,
+      () => setMessage({ type: "error", text: "No se pudo cargar el resumen del pedido." }),
+    );
   }, [isAuthenticated, cartState.isHydrating, cartState.items, addressProvince]);
 
-  async function handleSubmit(e: React.FormEvent) {
+  function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
 
     if (totalItems === 0) return;
@@ -405,8 +418,8 @@ export default function CheckoutForm() {
                 <span>Subtotal ({orderSummary.itemCount} {orderSummary.itemCount === 1 ? "producto" : "productos"})</span>
                 <span>${orderSummary.subtotal.toLocaleString("es-AR")}</span>
               </div>
-              <div className="flex justify-between text-white/70">
-                <span>Envío {addressProvince ? `a ${addressProvince}` : ""}</span>
+              <div className="flex justify-between text-white/40">
+                <span>Envío {addressProvince ? `a ${addressProvince}` : " sin calcular (elija una provincia)"}</span>
                 <span>{displayShipping === 0 ? "Gratis" : `$${displayShipping.toLocaleString("es-AR")}`}</span>
               </div>
               {discountAmount > 0 && (

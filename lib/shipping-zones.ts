@@ -1,4 +1,4 @@
-export const FREE_SHIPPING_THRESHOLD = 100000;
+export const FREE_SHIPPING_THRESHOLD = 200000;
 
 export const SHIPPING_ZONES = {
   zona1: {
