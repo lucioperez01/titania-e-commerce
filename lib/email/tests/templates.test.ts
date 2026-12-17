@@ -65,6 +65,7 @@ describe("Email Templates", () => {
         orderNumber: 42,
         customerName: "Carlos López",
         trackingNumber: "ABC123456",
+        whatsappLink: "https://wa.me/5491123456789?text=Hola",
       });
 
       expect(html).toContain("<!DOCTYPE html>");
@@ -72,6 +73,20 @@ describe("Email Templates", () => {
       expect(html).toContain("#42");
       expect(html).toContain("ABC123456");
       expect(html).toContain("en camino");
+      expect(html).toContain('href="https://wa.me/5491123456789?text=Hola"');
+      expect(html).toContain("Consultar por WhatsApp");
+    });
+
+    it("escapes customer content and omits the WhatsApp button without a link", () => {
+      const html = renderOrderShippedEmail({
+        orderNumber: 42,
+        customerName: "<Carlos>",
+        trackingNumber: "TRACK&123",
+      });
+
+      expect(html).toContain("&lt;Carlos&gt;");
+      expect(html).toContain("TRACK&amp;123");
+      expect(html).not.toContain("Consultar por WhatsApp");
     });
   });
 

@@ -110,10 +110,19 @@ export async function sendOrderEmail(event: OrderEmailEvent, data: OrderEmailDat
           console.warn("[sendOrderEmail] Missing trackingNumber for order.shipped. Skipping.");
           return;
         }
+        const whatsappNumber = process.env.WHATSAPP_NUMBER?.replace(/\D/g, "");
+        let whatsappLink: string | undefined;
+        if (whatsappNumber) {
+          const message = `Hola, quisiera consultar por el envío de mi pedido #${data.orderNumber}. Mi número de seguimiento es ${data.trackingNumber}.`;
+          whatsappLink = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+        } else {
+          console.warn("[sendOrderEmail] Missing WHATSAPP_NUMBER for order.shipped. Sending without WhatsApp link.");
+        }
         const shippedData: OrderShippedData = {
           orderNumber: data.orderNumber,
           customerName: data.customerName,
           trackingNumber: data.trackingNumber,
+          whatsappLink,
         };
         const shippedHtml = renderOrderShippedEmail(shippedData);
         await resend.emails.send({

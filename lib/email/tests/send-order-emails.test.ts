@@ -87,6 +87,8 @@ describe("sendOrderEmail", () => {
 
   describe("order.shipped", () => {
     it("sends shipped email with tracking number", async () => {
+      process.env.WHATSAPP_NUMBER = "+54 9 11 2345-6789";
+
       await sendOrderEmail("order.shipped", {
         orderNumber: 3,
         customerName: "Customer",
@@ -103,6 +105,9 @@ describe("sendOrderEmail", () => {
           subject: expect.stringContaining("enviado"),
           html: expect.stringContaining("TRACK123"),
         })
+      );
+      expect(mockResendSend.mock.calls[0][0].html).toContain(
+        "https://wa.me/5491123456789?text=Hola%2C%20quisiera%20consultar%20por%20el%20env%C3%ADo%20de%20mi%20pedido%20%233.%20Mi%20n%C3%BAmero%20de%20seguimiento%20es%20TRACK123."
       );
     });
 
