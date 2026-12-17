@@ -9,6 +9,7 @@ import {
   OrderCreationError,
 } from "@/application/use-cases/create-whatsapp-order";
 import { buildWhatsAppUrl } from "@/infrastructure/whatsapp/build-whatsapp-url";
+import { sendOrderEmailAsync } from "@/lib/email/send-order-emails";
 
 const whatsappCheckoutSchema = z.object({
   email: z.string().email("Email inválido"),
@@ -151,6 +152,44 @@ export async function whatsappCheckoutAction(
         });
       }
     }
+
+    // ── 7. Send confirmation emails ─────────────────────────────────────────
+    // Send confirmation email to customer
+    sendOrderEmailAsync("order.created", {
+      orderNumber: orderSummary.orderId,
+      customerName: data.fullName,
+      customerEmail: data.email,
+      items: orderSummary.items.map(item => ({
+        name: item.productName,
+        quantity: item.quantity,
+        price: item.unitPrice,
+      })),
+      total: orderSummary.total,
+      paymentLink: url,
+    });
+
+    // Notify admin of new sale (without sending to customer)
+    sendOrderEmailAsync("order.paid", {
+      orderNumber: orderSummary.orderId,
+      customerName: data.fullName,
+      customerEmail: data.email,
+      items: orderSummary.items.map(item => ({
+        name: item.productName,
+        quantity: item.quantity,
+        price: item.unitPrice,
+      })),
+      total: orderSummary.total,
+      paymentLink: url,
+      shippingAddress: {
+        line1: data.addressLine1,
+        line2: undefined,
+        city: data.addressCity,
+        province: data.addressProvince,
+        postalCode: data.addressPostalCode,
+        country: "AR",
+      },
+      skipCustomerEmail: true,
+    });
 
     return { success: true, whatsappUrl: url };
   } catch (error: unknown) {

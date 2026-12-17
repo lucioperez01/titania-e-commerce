@@ -26,6 +26,7 @@ export interface OrderEmailData {
     postalCode: string;
     country: string;
   };
+  skipCustomerEmail?: boolean;
 }
 
 function isValidEmail(email: string): boolean {
@@ -65,20 +66,24 @@ export async function sendOrderEmail(event: OrderEmailEvent, data: OrderEmailDat
       }
 
       case "order.paid": {
-        const paidData: OrderPaidData = {
-          orderNumber: data.orderNumber,
-          customerName: data.customerName,
-          items: data.items,
-          total: data.total,
-        };
-        const paidHtml = renderOrderPaidEmail(paidData);
-        await resend.emails.send({
-          from: fromEmail,
-          to: data.customerEmail,
-          subject: `¡Pago confirmado! Pedido #${data.orderNumber} — Titania`,
-          html: paidHtml,
-        });
+        // Send email to customer only if not skipped
+        if (!data.skipCustomerEmail) {
+          const paidData: OrderPaidData = {
+            orderNumber: data.orderNumber,
+            customerName: data.customerName,
+            items: data.items,
+            total: data.total,
+          };
+          const paidHtml = renderOrderPaidEmail(paidData);
+          await resend.emails.send({
+            from: fromEmail,
+            to: data.customerEmail,
+            subject: `¡Pago confirmado! Pedido #${data.orderNumber} — Titania`,
+            html: paidHtml,
+          });
+        }
 
+        // Always notify admin
         const adminEmail = getAdminEmail();
         if (isValidEmail(adminEmail) && data.shippingAddress) {
           const adminData: AdminNewSaleData = {

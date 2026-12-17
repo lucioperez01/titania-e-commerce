@@ -72,6 +72,12 @@ export default async function OrderDetailPage({ params }: OrderDetailPageProps) 
         </div>
 
         <div className="flex gap-2">
+          {order.status === "PENDING" && (
+            <>
+              <ShipOrderButton orderId={order.id} />
+              <CancelOrderButton orderId={order.id} />
+            </>
+          )}
           {order.status === "PAID" && (
             <>
               <ShipOrderButton orderId={order.id} />

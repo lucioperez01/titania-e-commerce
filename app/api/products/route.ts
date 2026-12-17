@@ -7,7 +7,7 @@ export async function GET(request: NextRequest) {
     const repo = new PrismaProductRepository()
 
     if (idsParam) {
-        const ids = idsParam.split(",").map(Number).filter(id => !isNaN(id))
+        const ids = idsParam.split(",").map(Number).filter(id => !Number.isNaN(id))
         if (ids.length === 0) {
             return NextResponse.json([])
         }
