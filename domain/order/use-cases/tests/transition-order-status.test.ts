@@ -92,6 +92,18 @@ describe("TransitionOrderStatus", () => {
       })).rejects.toThrow("Invalid transition: PAID → RESERVED");
     });
 
+    it("should throw on invalid transition: PENDING → PAID", async () => {
+      mockTxQueryRaw.mockResolvedValue([{ id: 1, status: "PENDING" }]);
+      mockTransaction.mockImplementation(buildTxMock());
+
+      const useCase = new TransitionOrderStatus();
+      await expect(useCase.execute({
+        orderId: 1,
+        newStatus: "PAID",
+        trigger: "admin",
+      })).rejects.toThrow("Invalid transition: PENDING → PAID");
+    });
+
     it("should throw on invalid transition from terminal state: CANCELLED → PAID", async () => {
       mockTxQueryRaw.mockResolvedValue([{ id: 1, status: "CANCELLED" }]);
       mockTransaction.mockImplementation(buildTxMock());
@@ -367,6 +379,115 @@ describe("TransitionOrderStatus", () => {
         expect(mockProductVariantUpdate).toHaveBeenCalledWith({
           where: { id: 20 },
           data: { stock: { increment: 1 } },
+        });
+      });
+    });
+
+    describe("PENDING → SHIPPED", () => {
+      beforeEach(() => {
+        mockTxQueryRaw.mockResolvedValue([{ id: 1, status: "PENDING" }]);
+      });
+
+      it("should add tracking number", async () => {
+        mockTransaction.mockImplementation(buildTxMock());
+
+        const useCase = new TransitionOrderStatus();
+        await useCase.execute({
+          orderId: 1,
+          newStatus: "SHIPPED",
+          trigger: "admin",
+          trackingNumber: "TRACK-456",
+        });
+
+        expect(mockOrderUpdate).toHaveBeenCalledWith(
+          expect.objectContaining({
+            data: expect.objectContaining({
+              shippingId: "TRACK-456",
+              status: "SHIPPED",
+            }),
+          })
+        );
+      });
+
+      it("should not modify stock", async () => {
+        mockTransaction.mockImplementation(buildTxMock());
+
+        const useCase = new TransitionOrderStatus();
+        await useCase.execute({
+          orderId: 1,
+          newStatus: "SHIPPED",
+          trigger: "admin",
+        });
+
+        expect(mockProductUpdate).not.toHaveBeenCalled();
+        expect(mockProductVariantUpdate).not.toHaveBeenCalled();
+      });
+
+      it("should log transition", async () => {
+        mockTransaction.mockImplementation(buildTxMock());
+
+        const useCase = new TransitionOrderStatus();
+        await useCase.execute({
+          orderId: 1,
+          newStatus: "SHIPPED",
+          trigger: "admin",
+          reason: "Pedido enviado por correo",
+        });
+
+        expect(mockTransitionCreate).toHaveBeenCalledWith({
+          data: expect.objectContaining({
+            orderId: 1,
+            previousStatus: "PENDING",
+            newStatus: "SHIPPED",
+            trigger: "admin",
+            reason: "Pedido enviado por correo",
+          }),
+        });
+      });
+    });
+
+    describe("PENDING → CANCELLED", () => {
+      beforeEach(() => {
+        mockTxQueryRaw.mockResolvedValue([{ id: 1, status: "PENDING" }]);
+      });
+
+      it("should cancel order without modifying stock", async () => {
+        mockTransaction.mockImplementation(buildTxMock());
+
+        const useCase = new TransitionOrderStatus();
+        const result = await useCase.execute({
+          orderId: 1,
+          newStatus: "CANCELLED",
+          trigger: "admin",
+          reason: "Cliente canceló el pedido",
+        });
+
+        expect(result.newStatus).toBe("CANCELLED");
+        expect(result.previousStatus).toBe("PENDING");
+
+        expect(mockProductUpdate).not.toHaveBeenCalled();
+        expect(mockProductVariantUpdate).not.toHaveBeenCalled();
+      });
+
+      it("should log transition", async () => {
+        mockTransaction.mockImplementation(buildTxMock());
+
+        const useCase = new TransitionOrderStatus();
+        await useCase.execute({
+          orderId: 1,
+          newStatus: "CANCELLED",
+          trigger: "admin",
+          reason: "Sin stock disponible",
+        });
+
+        expect(mockTransitionCreate).toHaveBeenCalledWith({
+          data: expect.objectContaining({
+            orderId: 1,
+            previousStatus: "PENDING",
+            newStatus: "CANCELLED",
+            trigger: "admin",
+            reason: "Sin stock disponible",
+          }),
         });
       });
     });

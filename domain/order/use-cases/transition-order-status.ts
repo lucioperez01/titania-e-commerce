@@ -22,7 +22,7 @@ export interface TransitionOrderResult {
 
 // Define valid transitions from the state machine
 const VALID_TRANSITIONS: Record<string, string[]> = {
-  PENDING: ["RESERVED"],
+  PENDING: ["SHIPPED", "CANCELLED"],
   RESERVED: ["PAID", "CANCELLED", "EXPIRED"],
   PAID: ["SHIPPED", "CANCELLED", "REFUNDED"],
   SHIPPED: ["DELIVERED", "RETURNED"],
