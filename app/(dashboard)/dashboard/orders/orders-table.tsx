@@ -3,7 +3,6 @@
 import { useState } from "react"
 import Link from "next/link"
 import { ChevronRight, ChevronDown, Package, MapPin, CreditCard } from "lucide-react"
-import { Button } from "@/components/ui/button"
 import type { OrderStatus } from "@prisma/client"
 
 interface Order {
@@ -75,42 +74,46 @@ export function OrdersTable({ orders, statusLabels, statusColors }: OrdersTableP
                 </table>
             </div>
 
-            <div className="lg:hidden divide-y divide-purple-400/10">
+            <div className="lg:hidden space-y-3">
                 {orders.map((order) => (
-                    <div key={order.id} className="p-4 space-y-3">
-                        <div className="flex items-center justify-between">
-                            <p className="text-sm font-mono font-medium text-white">#{order.id}</p>
+                    <Link
+                        key={order.id}
+                        href={`/dashboard/orders/${order.id}`}
+                        className="block rounded-xl border border-purple-400/20 bg-neutral-800/30 p-4 transition-colors hover:border-purple-400/40 hover:bg-neutral-800/50 active:bg-neutral-800/60"
+                    >
+                        <div className="flex items-center justify-between mb-3">
+                            <div className="flex items-center gap-2">
+                                <Package className="h-4 w-4 text-purple-400 shrink-0" />
+                                <p className="text-sm font-mono font-semibold text-white">#{order.id}</p>
+                            </div>
                             <span className={`inline-flex items-center rounded-full px-2.5 py-1 text-xs font-medium ${statusColors[order.status]}`}>
                                 {statusLabels[order.status]}
                             </span>
                         </div>
-                        <div className="space-y-2">
+
+                        <div className="mb-3">
+                            <p className="text-sm font-medium text-white truncate">{order.fullName}</p>
+                            <p className="text-xs text-slate-400 truncate">{order.email}</p>
+                        </div>
+
+                        <div className="flex items-center justify-between pt-3 border-t border-purple-400/10">
                             <div>
-                                <p className="text-xs text-slate-300">Cliente</p>
-                                <p className="text-sm font-medium text-white">{order.fullName}</p>
-                                <p className="text-xs text-slate-300">{order.email}</p>
+                                <p className="text-xs text-slate-400">Total</p>
+                                <p className="text-sm font-bold text-purple-400">${order.total.toLocaleString("es-AR")}</p>
                             </div>
-                            <div className="grid grid-cols-2 gap-3">
-                                <div>
-                                    <p className="text-xs text-slate-300">Total</p>
-                                    <p className="text-sm font-semibold text-white">${order.total.toLocaleString("es-AR")}</p>
-                                </div>
-                                <div>
-                                    <p className="text-xs text-slate-300">Items</p>
-                                    <p className="text-sm font-medium text-white">{order.itemCount} productos</p>
-                                </div>
-                            </div>
-                            <div>
-                                <p className="text-xs text-slate-300">Fecha</p>
-                                <p className="text-sm text-slate-300">{order.createdAt.toLocaleDateString("es-AR")}</p>
+                            <div className="text-right">
+                                <p className="text-xs text-slate-400">{order.itemCount} items</p>
+                                <p className="text-xs text-slate-400">{order.createdAt.toLocaleDateString("es-AR")}</p>
                             </div>
                         </div>
-                        <Link href={`/dashboard/orders/${order.id}`}>
-                            <Button variant="outline" size="sm" className="w-full">
+
+                        <div className="flex items-center justify-end mt-3 pt-3 border-t border-purple-400/10">
+                            <span className="text-xs text-purple-400 font-medium flex items-center gap-1">
                                 Ver detalle
-                            </Button>
-                        </Link>
-                    </div>
+                                <ChevronRight className="h-3 w-3" />
+                            </span>
+                        </div>
+                    </Link>
                 ))}
             </div>
         </>
