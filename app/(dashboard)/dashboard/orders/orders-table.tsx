@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import Link from "next/link"
-import { ChevronRight, ChevronDown, Package, MapPin, CreditCard } from "lucide-react"
+import { ChevronDown, ChevronRight, Package, MapPin, CreditCard } from "lucide-react"
 import type { OrderStatus } from "@prisma/client"
 
 interface Order {
@@ -42,7 +42,7 @@ export function OrdersTable({ orders, statusLabels, statusColors }: OrdersTableP
 
     return (
         <>
-            <div className="hidden lg:block overflow-x-auto">
+            <div className="hidden md:block overflow-x-auto">
                 <table className="w-full min-w-[900px]">
                     <thead>
                         <tr className="border-b border-purple-400/20 text-left">
@@ -74,44 +74,42 @@ export function OrdersTable({ orders, statusLabels, statusColors }: OrdersTableP
                 </table>
             </div>
 
-            <div className="lg:hidden space-y-3">
+            <div className="md:hidden space-y-4">
                 {orders.map((order) => (
                     <Link
                         key={order.id}
                         href={`/dashboard/orders/${order.id}`}
-                        className="block rounded-xl border border-purple-400/20 bg-neutral-800/30 p-4 transition-colors hover:border-purple-400/40 hover:bg-neutral-800/50 active:bg-neutral-800/60"
+                        className="block rounded-xl border border-purple-500/30 bg-neutral-800/50 overflow-hidden transition-all active:scale-[0.98]"
                     >
-                        <div className="flex items-center justify-between mb-3">
+                        {/* Header row: ID + Status badge */}
+                        <div className="flex items-center justify-between px-4 py-3 bg-neutral-900/40 border-b border-purple-400/10">
                             <div className="flex items-center gap-2">
-                                <Package className="h-4 w-4 text-purple-400 shrink-0" />
-                                <p className="text-sm font-mono font-semibold text-white">#{order.id}</p>
+                                <div className="flex h-7 w-7 items-center justify-center rounded-md bg-purple-600/20">
+                                    <Package className="h-3.5 w-3.5 text-purple-400" />
+                                </div>
+                                <span className="text-sm font-mono font-bold text-white">#{order.id}</span>
                             </div>
-                            <span className={`inline-flex items-center rounded-full px-2.5 py-1 text-xs font-medium ${statusColors[order.status]}`}>
+                            <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold ${statusColors[order.status]}`}>
                                 {statusLabels[order.status]}
                             </span>
                         </div>
 
-                        <div className="mb-3">
+                        {/* Body: Client info */}
+                        <div className="px-4 py-3">
                             <p className="text-sm font-medium text-white truncate">{order.fullName}</p>
                             <p className="text-xs text-slate-400 truncate">{order.email}</p>
                         </div>
 
-                        <div className="flex items-center justify-between pt-3 border-t border-purple-400/10">
+                        {/* Footer: Total, items, date in a row */}
+                        <div className="flex items-center justify-between px-4 py-3 bg-neutral-900/30 border-t border-purple-400/10">
                             <div>
-                                <p className="text-xs text-slate-400">Total</p>
-                                <p className="text-sm font-bold text-purple-400">${order.total.toLocaleString("es-AR")}</p>
+                                <p className="text-[10px] uppercase tracking-wide text-slate-500">Total</p>
+                                <p className="text-base font-bold text-white">${order.total.toLocaleString("es-AR")}</p>
                             </div>
-                            <div className="text-right">
-                                <p className="text-xs text-slate-400">{order.itemCount} items</p>
+                            <div className="text-right space-y-0.5">
+                                <p className="text-xs text-slate-400">{order.itemCount} {order.itemCount === 1 ? 'item' : 'items'}</p>
                                 <p className="text-xs text-slate-400">{order.createdAt.toLocaleDateString("es-AR")}</p>
                             </div>
-                        </div>
-
-                        <div className="flex items-center justify-end mt-3 pt-3 border-t border-purple-400/10">
-                            <span className="text-xs text-purple-400 font-medium flex items-center gap-1">
-                                Ver detalle
-                                <ChevronRight className="h-3 w-3" />
-                            </span>
                         </div>
                     </Link>
                 ))}

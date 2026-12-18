@@ -131,7 +131,7 @@ export default async function OrdersPage({ searchParams }: OrdersPageProps) {
                                 <a
                                     key={p}
                                     href={`/dashboard/orders?page=${p}${status ? `&status=${status}` : ""}${email ? `&email=${email}` : ""}`}
-                                    className={`flex h-8 w-8 items-center justify-center rounded-lg text-sm font-medium transition-colors ${
+                                    className={`flex h-10 w-10 sm:h-8 sm:w-8 items-center justify-center rounded-lg text-sm font-medium transition-colors ${
                                         p === page
                                             ? "bg-purple-600 text-white"
                                             : "bg-neutral-800 text-slate-300 hover:bg-neutral-700"
