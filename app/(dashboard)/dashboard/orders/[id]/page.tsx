@@ -49,7 +49,7 @@ export default async function OrderDetailPage({ params }: OrderDetailPageProps) 
 
   return (
     <div className="flex flex-col gap-6 p-6 text-white">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <Link
             href="/dashboard/orders"
@@ -71,7 +71,7 @@ export default async function OrderDetailPage({ params }: OrderDetailPageProps) 
           </p>
         </div>
 
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           {order.status === "PENDING" && (
             <>
               <ShipOrderButton orderId={order.id} />

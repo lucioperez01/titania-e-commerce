@@ -44,7 +44,7 @@ export function OrdersTable({ orders, statusLabels, statusColors }: OrdersTableP
     return (
         <>
             <div className="hidden lg:block overflow-x-auto">
-                <table className="w-full">
+                <table className="w-full min-w-[900px]">
                     <thead>
                         <tr className="border-b border-purple-400/20 text-left">
                             <th className="pb-3 w-8"></th>

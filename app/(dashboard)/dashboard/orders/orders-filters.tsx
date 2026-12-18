@@ -82,12 +82,12 @@ export function OrdersFilters({
     return (
         <div className="mb-6">
             <form className="flex flex-wrap gap-3 mb-4" method="GET" action="/dashboard/orders">
-                <div className="flex flex-col gap-1">
+                <div className="flex flex-col gap-1 w-full sm:w-auto">
                     <label className="text-xs text-slate-300 font-medium">Estado</label>
                     <select
                         name="status"
                         defaultValue={currentStatus ?? ""}
-                        className="bg-neutral-800 border border-purple-400/30 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-purple-400 transition-colors"
+                        className="w-full bg-neutral-800 border border-purple-400/30 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-purple-400 transition-colors"
                     >
                         <option value="">Todos</option>
                         {Object.entries(statusLabels).map(([key, label]) => (
@@ -96,34 +96,34 @@ export function OrdersFilters({
                     </select>
                 </div>
 
-                <div className="flex flex-col gap-1">
+                <div className="flex flex-col gap-1 w-full sm:w-auto">
                     <label className="text-xs text-slate-300 font-medium">Email</label>
                     <input
                         type="text"
                         name="email"
                         defaultValue={currentEmail ?? ""}
                         placeholder="buscar@email.com"
-                        className="bg-neutral-800 border border-purple-400/30 rounded-lg px-3 py-2 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-purple-400 transition-colors"
+                        className="w-full bg-neutral-800 border border-purple-400/30 rounded-lg px-3 py-2 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-purple-400 transition-colors"
                     />
                 </div>
 
-                <div className="flex flex-col gap-1">
+                <div className="flex flex-col gap-1 w-full sm:w-auto">
                     <label className="text-xs text-slate-300 font-medium">Desde</label>
                     <input
                         type="date"
                         name="dateFrom"
                         defaultValue={currentDateFrom ?? ""}
-                        className="bg-neutral-800 border border-purple-400/30 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-purple-400 transition-colors"
+                        className="w-full bg-neutral-800 border border-purple-400/30 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-purple-400 transition-colors"
                     />
                 </div>
 
-                <div className="flex flex-col gap-1">
+                <div className="flex flex-col gap-1 w-full sm:w-auto">
                     <label className="text-xs text-slate-300 font-medium">Hasta</label>
                     <input
                         type="date"
                         name="dateTo"
                         defaultValue={currentDateTo ?? ""}
-                        className="bg-neutral-800 border border-purple-400/30 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-purple-400 transition-colors"
+                        className="w-full bg-neutral-800 border border-purple-400/30 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-purple-400 transition-colors"
                     />
                 </div>
 
