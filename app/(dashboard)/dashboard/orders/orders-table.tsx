@@ -42,8 +42,8 @@ export function OrdersTable({ orders, statusLabels, statusColors }: OrdersTableP
 
     return (
         <>
-            <div className="hidden md:block overflow-x-auto">
-                <table className="w-full min-w-[900px]">
+            <div className="hidden lg:block overflow-x-auto">
+                <table className="w-full min-w-[300px]">
                     <thead>
                         <tr className="border-b border-purple-400/20 text-left">
                             <th className="pb-3 w-8"></th>
@@ -74,12 +74,12 @@ export function OrdersTable({ orders, statusLabels, statusColors }: OrdersTableP
                 </table>
             </div>
 
-            <div className="md:hidden space-y-4">
+            <div className="lg:hidden space-y-4">
                 {orders.map((order) => (
                     <Link
                         key={order.id}
                         href={`/dashboard/orders/${order.id}`}
-                        className="block rounded-xl border border-purple-500/30 bg-neutral-800/50 overflow-hidden transition-all active:scale-[0.98]"
+                        className="block rounded-xl border border-purple-400/50 bg-neutral-900 shadow-lg shadow-black/20 overflow-hidden transition-all active:scale-[0.98]"
                     >
                         {/* Header row: ID + Status badge */}
                         <div className="flex items-center justify-between px-4 py-3 bg-neutral-900/40 border-b border-purple-400/10">

@@ -19,7 +19,7 @@ interface OrdersPageProps {
 
 export default async function OrdersPage({ searchParams }: OrdersPageProps) {
     const params = await searchParams
-    const page = parseInt(params.page ?? "1", 10)
+    const page = Number.parseInt(params.page ?? "1", 10)
     const status = params.status as OrderStatus | undefined
     const email = params.email
     const dateFrom = params.dateFrom ? new Date(params.dateFrom) : undefined
@@ -71,9 +71,9 @@ export default async function OrdersPage({ searchParams }: OrdersPageProps) {
                 </button>
             </div>
 
-            <div className="rounded-xl border border-purple-400/20 bg-neutral-900/20 backdrop-blur-sm shadow-xl">
-                <div className="p-6 pb-0">
-                    <nav className="flex gap-1 border-b border-purple-400/20 overflow-x-auto">
+            <div className="rounded-xl border border-purple-400/20 bg-neutral-900/20 backdrop-blur-sm shadow-xl ">
+                <div className="p-6 pb-0 sm:grid ">
+                    <nav className="hidden sm:flex gap-1 border-b border-purple-400/20 overflow-x-hidden ">
                         <StatusTab
                             label="Todos"
                             count={totalCount}

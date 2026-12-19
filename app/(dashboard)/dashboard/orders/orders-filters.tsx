@@ -82,7 +82,7 @@ export function OrdersFilters({
     return (
         <div className="mb-4 sm:mb-6">
             <form className="space-y-3" method="GET" action="/dashboard/orders">
-                {/* Row 1: Status + Email on sm+, stacked on mobile */}
+                {/* Fila 1: Estado + Email (stack en mobile, inline en sm+) */}
                 <div className="grid grid-cols-1 sm:grid-cols-[auto_1fr] gap-3">
                     <div className="flex flex-col gap-1">
                         <label className="text-xs text-slate-300 font-medium">Estado</label>
@@ -108,8 +108,8 @@ export function OrdersFilters({
                         />
                     </div>
                 </div>
-                {/* Row 2: Date range + buttons */}
-                <div className="grid grid-cols-2 sm:grid-cols-[1fr_1fr_auto_auto] gap-3">
+                {/* Fila 2: Fechas siempre en 2 columnas */}
+                <div className="grid grid-cols-2 gap-3">
                     <div className="flex flex-col gap-1">
                         <label className="text-xs text-slate-300 font-medium">Desde</label>
                         <input
@@ -128,23 +128,22 @@ export function OrdersFilters({
                             className="w-full bg-neutral-800 border border-purple-400/30 rounded-lg px-3 py-2.5 text-sm text-white focus:outline-none focus:border-purple-400 transition-colors min-h-[44px]"
                         />
                     </div>
-                    <div className="flex items-end">
-                        <button
-                            type="submit"
-                            className="bg-purple-600 hover:bg-purple-700 text-white px-5 py-2.5 rounded-lg text-sm font-medium transition-colors min-h-[44px] w-full sm:w-auto"
-                        >
-                            Filtrar
-                        </button>
-                    </div>
+                </div>
+                {/* Fila 3: Botones (2 columnas en mobile, inline en sm+) */}
+                <div className="grid grid-cols-2 gap-3 sm:flex sm:gap-3">
+                    <button
+                        type="submit"
+                        className="bg-purple-600 hover:bg-purple-700 text-white px-5 py-2.5 rounded-lg text-sm font-medium transition-colors min-h-[44px] w-full"
+                    >
+                        Filtrar
+                    </button>
                     {(currentStatus || currentEmail || currentDateFrom || currentDateTo) && (
-                        <div className="flex items-end">
-                            <a
-                                href="/dashboard/orders"
-                                className="bg-neutral-700 hover:bg-neutral-600 text-white px-5 py-2.5 rounded-lg text-sm font-medium transition-colors min-h-[44px] w-full sm:w-auto text-center"
-                            >
-                                Limpiar
-                            </a>
-                        </div>
+                        <a
+                            href="/dashboard/orders"
+                            className="bg-neutral-700 hover:bg-neutral-600 text-white px-5 py-2.5 rounded-lg text-sm font-medium transition-colors min-h-[44px] w-full text-center"
+                        >
+                            Limpiar
+                        </a>
                     )}
                 </div>
             </form>
