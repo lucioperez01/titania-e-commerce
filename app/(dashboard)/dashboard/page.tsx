@@ -17,7 +17,7 @@ import {
 import { getDashboardMetricsAction, getRecentOrdersAction, getWeeklyIncomeAction } from "./orders/actions"
 import { EmptyState } from "@/components/dashboard/empty-state"
 import { StatCard } from "@/components/dashboard/stat-card"
-import IncomeGraph from "./graph/incomegraph"
+import IncomeGraphWrapper from "./graph/income-graph-wrapper"
 import { PerformanceTabs } from "./performance-tabs"
 
 export const dynamic = "force-dynamic"
@@ -126,7 +126,7 @@ export default async function DashboardPage() {
                     </div>
                 </div>
                 <div className="h-64">
-                    <IncomeGraph data={weeklyIncome} />
+                    <IncomeGraphWrapper data={weeklyIncome} />
                 </div>
             </div>
 

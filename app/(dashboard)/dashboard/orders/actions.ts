@@ -98,11 +98,11 @@ export async function getWeeklyIncomeAction() {
 
   const paidOrders = await prisma.order.findMany({
     where: {
-      status: "PAID",
+      status: { in: ["SHIPPED", "DELIVERED"] },
       isDeleted: false,
-      paidAt: { gte: sevenDaysAgo },
+      updatedAt: { gte: sevenDaysAgo },
     },
-    select: { total: true, paidAt: true },
+    select: { total: true, updatedAt: true },
   });
 
   const weeklyData: { name: string; income: number }[] = [];
@@ -114,7 +114,7 @@ export async function getWeeklyIncomeAction() {
     nextDate.setDate(nextDate.getDate() + 1);
 
     const dayIncome = paidOrders
-      .filter((o) => o.paidAt && o.paidAt >= date && o.paidAt < nextDate)
+      .filter((o) => o.updatedAt >= date && o.updatedAt < nextDate)
       .reduce((sum, o) => sum + Number(o.total), 0);
 
     weeklyData.push({ name: dayNames[date.getDay()], income: dayIncome });
