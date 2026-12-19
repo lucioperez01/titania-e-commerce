@@ -17,6 +17,7 @@ interface NavItem {
     label: string
     href: string
     icon: LucideIcon
+    badge?: string
 }
 
 interface NavSection {
@@ -30,7 +31,7 @@ const navSections: NavSection[] = [
         items: [
             { label: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
             { label: "Pedidos", href: "/dashboard/orders", icon: ShoppingCart },
-            { label: "Estadísticas", href: "/dashboard/statistics", icon: BarChart3 },
+            { label: "Estadísticas", href: "/dashboard/statistics", icon: BarChart3, badge: "Próximamente" },
         ],
     },
     {
@@ -85,7 +86,12 @@ export function Sidebar() {
                                             }`}
                                         >
                                             <Icon className="h-4 w-4 shrink-0" />
-                                            <span>{item.label}</span>
+                                            <span className="flex-1">{item.label}</span>
+                                            {item.badge && (
+                                                <span className="ml-auto rounded-full bg-purple-500/20 px-2 py-0.5 text-[10px] font-semibold text-purple-300 ring-1 ring-purple-400/30">
+                                                    {item.badge}
+                                                </span>
+                                            )}
                                         </Link>
                                     </li>
                                 )
@@ -164,7 +170,12 @@ export function MobileSidebar({ open, onClose }: { open: boolean; onClose: () =>
                                                 }`}
                                             >
                                                 <Icon className="h-4 w-4 shrink-0" />
-                                                <span>{item.label}</span>
+                                                <span className="flex-1">{item.label}</span>
+                                                {item.badge && (
+                                                    <span className="ml-auto rounded-full bg-purple-500/20 px-2 py-0.5 text-[10px] font-semibold text-purple-300 ring-1 ring-purple-400/30">
+                                                        {item.badge}
+                                                    </span>
+                                                )}
                                             </Link>
                                         </li>
                                     )
